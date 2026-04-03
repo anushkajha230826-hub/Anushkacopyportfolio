@@ -1,111 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anushka Jha — Copywriter</title>
+  <meta charset="UTF-8">
+  <title>Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --bg: #0c0c0c;
-  --text: #f5f5f5;
-  --muted: #888;
-  --accent: #d4a853;
-}
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --surface: #121212;
+      --text: #f5f5f5;
+      --muted: #777;
+      --accent: #d4a853;
+    }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Cormorant Garamond', serif;
-  overflow-x: hidden;
-}
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-/* ===== LOCKED HOOK SCREEN ===== */
-.hook {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px;
-  position: relative;
-}
+    /* ===== HOOK SCREEN ===== */
+    #hook-screen {
+      position: fixed;
+      inset: 0;
+      background: #0b0b0b;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      transition: 0.5s ease;
+    }
 
-.hook-text {
-  max-width: 700px;
-}
+    .hook-inner p {
+      font-size: clamp(26px, 4vw, 38px);
+      margin-bottom: 10px;
+    }
 
-.hook-text p {
-  font-size: 28px;
-  margin-bottom: 20px;
-}
+    .muted {
+      font-size: 18px;
+      color: var(--muted);
+      font-style: italic;
+    }
 
-.warning {
-  font-size: 18px;
-  color: var(--muted);
-  font-style: italic;
-}
+    .unlock-btn {
+      margin-top: 40px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 14px 32px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-block;
+    }
 
-.unlock {
-  margin-top: 40px;
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--accent);
-  cursor: pointer;
-  border: 1px solid var(--accent);
-  padding: 12px 24px;
-  display: inline-block;
-  transition: 0.3s;
-}
+    .unlock-btn:hover {
+      background: var(--accent);
+      color: black;
+    }
 
-.unlock:hover {
-  background: var(--accent);
-  color: black;
-}
+    /* ===== MAIN CONTENT ===== */
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 80px 20px;
+    }
 
-/* ===== CONTENT ===== */
-section {
-  max-width: 900px;
-  margin: auto;
-  padding: 120px 40px;
-}
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
 
-h2 {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-bottom: 40px;
-  color: var(--accent);
-}
+    p {
+      margin-bottom: 20px;
+      color: #ccc;
+    }
 
-p {
-  font-size: 20px;
-  line-height: 1.7;
-  margin-bottom: 20px;
-}
+    /* ===== CARD / SECTION ===== */
+    .section {
+      margin-bottom: 80px;
+    }
 
-/* ===== CASE STUDIES ===== */
-.case {
-  border-top: 1px solid #222;
-  padding: 30px 0;
-  cursor: pointer;
-}
+    .card {
+      background: var(--surface);
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: 0.3s;
+    }
 
-.case-title {
-  display: flex;
-  justify-content: space-between;
-  font-size: 22px;
-}
+    .card:hover {
+      background: rgba(212,168,83,0.05);
+    }
 
+    /* subtle glow */
+    .glow {
+      position: relative;
+    }
+
+    .glow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(212,168,83,0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HOOK SCREEN ===== -->
+<div id="hook-screen">
+  <div class="hook-inner">
+    <p>Don’t scroll further.</p>
+    <p class="muted">If you don’t want to know the truth.</p>
+    <div class="unlock-btn" onclick="unlockSite()">I want to know</div>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+  <div class="section">
+    <h1>Your Name</h1>
+    <p>
+      Replace this with your actual introduction.
+      Keep your original content here exactly as it is.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="card glow">
+      <h2>Case Study 1</h2>
+      <p>
+        Paste your original case study content here.
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h2>Case Study 2</h2>
+      <p>
+        Paste your original case study content here.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+  // lock scroll initially
+  document.body.style.overflow = "hidden";
+
+  function unlockSite() {
+    document.body.style.overflow = "auto";
+
+    const hook = document.getElementById("hook-screen");
+    hook.style.opacity = "0";
+
+    setTimeout(() => {
+      hook.style.display = "none";
+    }, 500);
+  }
+</script>
+
+</body>
+</html>
 .case-content {
   max-height: 0;
   overflow: hidden;
