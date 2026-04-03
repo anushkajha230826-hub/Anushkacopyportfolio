@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anushka Jha — Copywriter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0c0c0c;
+  --text: #f5f5f5;
+  --muted: #888;
+  --accent: #d4a853;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+/* ===== LOCKED HOOK SCREEN ===== */
+.hook {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  position: relative;
+}
+
+.hook-text {
+  max-width: 700px;
+}
+
+.hook-text p {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.warning {
+  font-size: 18px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.unlock {
+  margin-top: 40px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  padding: 12px 24px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.unlock:hover {
+  background: var(--accent);
+  color: black;
+}
+
+/* ===== CONTENT ===== */
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 120px 40px;
+}
+
+h2 {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  color: var(--accent);
+}
+
+p {
+  font-size: 20px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* ===== CASE STUDIES ===== */
+.case {
+  border-top: 1px solid #222;
+  padding: 30px 0;
+  cursor: pointer;
+}
+
+.case-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+}
+
+.case-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+.case.open .case-content {
+  max-height: 500px;
+  margin-top: 20px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width: 600px){
+  p { font-size: 18px; }
+  .hook-text p { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOOK -->
+<div class="hook" id="hook">
+  <div class="hook-text">
+    <p>Don't scroll further.</p>
+    <p class="warning">If you don't want to know the truth.</p>
+
+    <div class="unlock" onclick="unlockScroll()">
+      I want to know
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="content" style="display:none;">
+
+<section>
+  <h2>THE STORY</h2>
+  <p>It started in December. Class 10th.</p>
+  <p>I didn’t know what I was doing. But I kept writing.</p>
+</section>
+
+<section>
+  <h2>HOW I THINK</h2>
+  <p>I don’t start with the product.</p>
+  <p>I start with the person.</p>
+</section>
+
+<section>
+  <h2>THE WORK</h2>
+
+  <div class="case" onclick="toggle(this)">
+    <div class="case-title">
+      Suno — Mental Wellness
+      <span>+</span>
+    </div>
+    <div class="case-content">
+      <p>Raw, honest copy designed to feel like 2am thoughts.</p>
+    </div>
+  </div>
+
+  <div class="case" onclick="toggle(this)">
+    <div class="case-title">
+      RasoiGhar — Cloud Kitchen
+      <span>+</span>
+    </div>
+    <div class="case-content">
+      <p>Focused on emotional hunger, not just food.</p>
+    </div>
+  </div>
+
+</section>
+
+<section>
+  <h2>THE TRUTH</h2>
+  <p>Most copywriters write about products.</p>
+  <p>I write about people.</p>
+</section>
+
+<section>
+  <h2>CONTACT</h2>
+  <p>Ready to make people feel something?</p>
+</section>
+
+</div>
+
+<script>
+/* LOCK SCROLL INITIALLY */
+document.body.style.overflow = "hidden";
+
+function unlockScroll() {
+  document.body.style.overflow = "auto";
+  document.getElementById("hook").style.display = "none";
+  document.getElementById("content").style.display = "block";
+  window.scrollTo(0,0);
+}
+
+/* CASE TOGGLE */
+function toggle(el){
+  el.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
