@@ -1,111 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anushka Jha — Copywriter</title>
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --bg: #0b0b0b;
-      --surface: #121212;
-      --text: #f5f5f5;
-      --muted: #777;
-      --accent: #d4a853;
-    }
+<style>
+:root{
+  --bg:#f5f2ec;
+  --text:#1a1a1a;
+  --muted:#6b6b6b;
+  --accent:#b88c5a;
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+*{margin:0;padding:0;box-sizing:border-box;}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Cormorant Garamond', serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+body{
+  font-family: 'Inter', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
 
-    /* ===== HOOK SCREEN ===== */
-    #hook-screen {
-      position: fixed;
-      inset: 0;
-      background: #0b0b0b;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px;
-      transition: 0.5s ease;
-    }
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 40px;
+  font-size:14px;
+}
 
-    .hook-inner p {
-      font-size: clamp(26px, 4vw, 38px);
-      margin-bottom: 10px;
-    }
+nav a{
+  text-decoration:none;
+  color:var(--muted);
+  margin-left:20px;
+}
 
-    .muted {
-      font-size: 18px;
-      color: var(--muted);
-      font-style: italic;
-    }
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px;
+}
 
-    .unlock-btn {
-      margin-top: 40px;
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 14px 32px;
-      cursor: pointer;
-      transition: 0.3s;
-      display: inline-block;
-    }
+.hero h1{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(32px,5vw,60px);
+  font-weight:400;
+  max-width:700px;
+}
 
-    .unlock-btn:hover {
-      background: var(--accent);
-      color: black;
-    }
+.hero p{
+  margin-top:20px;
+  font-size:14px;
+  color:var(--muted);
+}
 
-    /* ===== MAIN CONTENT ===== */
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 80px 20px;
-    }
+/* SECTION */
+section{
+  max-width:1100px;
+  margin:0 auto;
+  padding:80px 20px;
+}
 
-    h1 {
-      font-size: 48px;
-      margin-bottom: 20px;
-    }
+.section-title{
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:40px;
+}
 
-    p {
-      margin-bottom: 20px;
-      color: #ccc;
-    }
+/* STORY */
+.story{
+  font-size:18px;
+  max-width:700px;
+}
 
-    /* ===== CARD / SECTION ===== */
-    .section {
-      margin-bottom: 80px;
-    }
+.story p{
+  margin-bottom:20px;
+}
 
-    .card {
-      background: var(--surface);
-      padding: 30px;
-      border: 1px solid rgba(255,255,255,0.05);
-      transition: 0.3s;
-    }
+/* WORK GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
 
-    .card:hover {
-      background: rgba(212,168,83,0.05);
-    }
+.card{
+  background:white;
+  padding:20px;
+  border-radius:6px;
+  transition:0.3s;
+  border:1px solid #eee;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h3{
+  font-family:'Playfair Display', serif;
+  margin-bottom:10px;
+}
+
+.card p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* EXPAND */
+.card-content{
+  display:none;
+  margin-top:15px;
+  font-size:14px;
+}
+
+.card.active .card-content{
+  display:block;
+}
+
+/* PROCESS */
+.process-step{
+  margin-bottom:30px;
+}
+
+.process-step h3{
+  font-family:'Playfair Display', serif;
+}
+
+/* CONTACT */
+.contact{
+  text-align:center;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  nav{
+    padding:15px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div>Anushka Jha</div>
+  <div>
+    <a href="#story">Story</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Don't scroll further,<br>if you don't want to know the truth.</h1>
+    <p>(Scroll when you're ready)</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="section-title">Story</div>
+  <div class="story">
+    <p>It started in December. Class 10th.</p>
+    <p>Exam pressure. Stream pressure. Everyone around me seemed to know exactly where they were going.</p>
+    <p>I didn't.</p>
+    <p>So I bought a diary...</p>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-title">Work</div>
+  <div class="grid">
+
+    <div class="card" onclick="toggle(this)">
+      <h3>Suno — Mental Wellness</h3>
+      <p>Brand Story</p>
+      <div class="card-content">
+        Going to bed at 11pm... That's Suno.
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <h3>RasoiGhar</h3>
+      <p>Tagline</p>
+      <div class="card-content">
+        Too tired to cook...
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <h3>SketchIndia</h3>
+      <p>Landing Page</p>
+      <div class="card-content">
+        Bring your imagination to life...
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="section-title">Process</div>
+
+  <div class="process-step">
+    <h3>01 — Find the person</h3>
+    <p>Understand deeply.</p>
+  </div>
+
+  <div class="process-step">
+    <h3>02 — Find the moment</h3>
+    <p>Context defines copy.</p>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="section-title">Contact</div>
+  <h2>Ready to make people feel something?</h2>
+  <button>Get in touch</button>
+</section>
+
+<script>
+function toggle(el){
+  el.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>    }
 
     /* subtle glow */
     .glow {
